@@ -1,0 +1,55 @@
+# The Dye Street. In a development build the arch deck's height and its own
+# height apply at the next restart (see docs/tuning.md). The rest are
+# refused: each needs a new build.
+# Units: m is metres. A [mirrored] box repeats at -x; [solid] boxes do not.
+
+[place]
+spawn = [0.0, 0.0, 24.0]     # m
+awning = [5.72, 7.26, -12.55] # m, the jade chime
+shell = [3.16, 7.15, -13.1]  # m, the shell chime
+toy = [-7.0, 1.12, -12.0]    # m, the child's paper ox
+
+[lantern]                    # the timed run, in order
+gates = [                    # m
+  [0.0, 9.3, 11.0],
+  [9.0, 12.0, -3.0],
+  [14.0, 11.0, -17.0],
+  [0.0, 13.5, -22.0],
+  [-13.0, 12.0, -13.0],
+  [-14.0, 10.0, 6.0],
+  [-2.0, 4.2, 16.5],
+]
+finish = [4.1, 1.16, 22.3]   # m
+
+[solid.arch_deck]
+center = [0.0, 6.3, -26.0]   # m
+size = [12.0, 1.2, 1.65]     # m
+
+[mirrored.arch_pier]
+center = [4.8, 2.9, -26.0]   # m
+size = [0.72, 5.8, 0.72]     # m
+[mirrored.shopfront]
+center = [15.0, 3.25, 0.0]   # m
+size = [10.0, 6.5, 46.0]     # m
+[mirrored.counter]
+center = [9.7, 0.596, 0.0]   # m
+size = [0.63, 1.192, 46.0]   # m
+[mirrored.shop_roof]
+center = [14.95, 6.4, 0.0]   # m
+size = [11.42, 0.2, 46.0]    # m
+
+[canopy]                     # the dye merchant's upper awning frame
+min = [3.7, 5.21, -17.1]     # m
+max = [9.93, 5.54, -9.76]    # m
+
+# District fill, then lanterns in order. The first two rows repeat along
+# the sides and ends. The last row mirrors around the pier centre line.
+# Radius multiplies the original pool size. Colours are linear RGB.
+[lighting]
+horizon = [0.112, -0.012, -0.033]  # RGB offset
+wash = [0.24, 0.03, -0.09, 0.0]  # RGB offset and district accent
+count = 3  # active rows
+positions = [ [22.7, 2.25, 0.0], [0.0, 2.25, 29.45], [7.1, 2.25, -2.0] ]  # m, x y z
+colours = [ [3.05, 1.04, 0.29], [3.05, 1.04, 0.29], [3.05, 1.04, 0.29] ]  # linear RGB
+radius = [1.0, 1.0, 1.0]  # multiplier
+spacing = [7.5, 7.5, 1.8]  # m, repeat or half gap

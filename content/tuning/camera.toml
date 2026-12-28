@@ -1,0 +1,61 @@
+# Chase camera. A development build applies an edit to this file on the next
+# frame. A release build embeds this file and reads nothing from disk.
+# Units: m is metres, s is seconds, rad is radians, deg is degrees and 1/s is
+# the rate of an exponential ease (higher follows faster).
+
+[lens]
+fov = 55.0             # deg, field of view at rest and with steady camera
+speed_widen = 3.0      # deg added at full speed
+flight_widen = 1.75    # deg added while the cloak is open
+full_speed = 22.0      # m/s that counts as full speed for the lens and arm
+rate = 8.0             # 1/s, lens follow
+
+[distance]
+initial = 5.18         # m, arm length for a new camera and a new profile
+scroll_step = 0.56     # m per scroll line or zoom key
+min = 3.35             # m, shortest player zoom
+max = 9.5              # m, longest player zoom
+flight = 0.97          # m added while the cloak is open
+speed = 0.38           # m added at full speed
+
+[pitch]
+min = -1.11            # rad, lowest look the player can request
+max = 1.31             # rad, highest look the player can request
+view_min = -1.15       # rad, lowest arm pitch including automatic tilt
+view_max = 1.36        # rad, highest arm pitch including automatic tilt
+climb_tilt = -0.0045   # rad per m/s of vertical speed while flying
+tilt_min = -0.07       # rad, limit of the climb and dive tilt
+tilt_max = 0.085       # rad, limit of the climb and dive tilt
+tilt_rate = 8.5        # 1/s, climb and dive tilt follow
+low_arm_height = 2.0   # m above the floor where the grounded low arm ends
+low_arm_rate = 8.0     # 1/s, low arm follow
+low_arm_relief = 0.84  # fraction of an upward look the low arm takes away
+
+[follow]
+height = 0.33          # m of pivot above the mask centre
+flight_height = 0.16   # m of extra pivot height while the cloak is open
+look_ahead = 0.018     # s of horizontal velocity the pivot leads by
+look_ahead_rate = 14.5  # 1/s, look-ahead follow
+step_limit = 0.3       # m, largest step or ledge the pivot smooths
+step_rate = 23.0       # 1/s, how fast a smoothed step catches up
+
+[boom]
+retract_rate = 40.0    # 1/s, spring rate when the arm must shorten
+extend_rate = 12.0     # 1/s, spring rate when the arm can lengthen
+prediction = 0.18      # s of mask motion checked for obstructions
+bend_max = 1.49        # rad, largest bend away from an obstruction
+bend_in = 9.0          # rad/s, bend growth
+bend_out = 6.0         # rad/s, bend recovery
+level_in = 5.0         # 1/s, return to the requested pitch on a clear arm
+level_out = 8.0        # 1/s, level out on a short arm
+
+[recenter]
+rate = 11.0            # 1/s, requested pan and Focus framing ease
+pan = 7.8              # rad/s, fastest requested pan
+tilt = 4.5             # rad/s, fastest requested tilt
+ramp = 43.0            # 1/s, how fast a pan reaches full speed
+framing_tilt = 4.5     # rad/s, fastest Focus framing tilt
+track_time = 0.4       # s a pan follows a moving goal
+track_distance = 3.5   # m inside which a pan stops following its goal
+shoulder_limit = 0.36  # rad, largest over-the-shoulder offset
+shoulder_rate = 6.0    # rad/s, over-the-shoulder offset ease

@@ -1,0 +1,32 @@
+{
+  "name": "chimeflock",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A macOS action game in Rust about a flock of birds wearing one mask",
+  "license": "MIT",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "doctor": "bun --no-install tools/toolchain.ts",
+    "verify": "bun --no-install tools/verify.ts",
+    "check": "bun tools/validation/check.ts",
+    "validate": "bun tools/validation/validate.ts",
+    "fmt": "cargo fmt --all && biome check --write .",
+    "flight": "bun tools/build-flight.ts",
+    "flight:regular": "bun tools/build-flight.ts --regular",
+    "flight:video": "bun tools/build-flight.ts --record",
+    "night:video": "bun tools/build-flight.ts --record --night",
+    "play": "bun tools/build-flight.ts --open",
+    "test:flight": "bun tools/build-flight.ts --test",
+    "frame-profile": "bun tools/frame-profile.ts",
+    "test": "bun test tools --timeout 120000",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "notices": "bun tools/notices.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.3.14",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}

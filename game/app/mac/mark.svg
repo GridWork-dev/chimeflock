@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="night" cx=".5" cy=".31" r=".75">
+      <stop stop-color="#28566a"/><stop offset=".64" stop-color="#0b1c2d"/><stop offset="1" stop-color="#050913"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fff9de"/><stop offset=".63" stop-color="#ffeab5"/><stop offset="1" stop-color="#be843f"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" x2="1" y1="0" y2=".9">
+      <stop stop-color="#ff9b46"/><stop offset=".28" stop-color="#fc4931"/><stop offset="1" stop-color="#8f1123"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="36" y="36" width="952" height="952" rx="212"/></clipPath>
+    <g id="mantle">
+      <path fill="#151727" stroke="#f8c577" stroke-width="8" d="M505 655Q262 603 93 312Q102 473 190 563L123 546Q175 692 313 738L264 759L500 874Z"/>
+      <path fill="#284454" d="M122 378L384 643L195 529L235 539ZM169 592L406 726L259 675L283 669ZM329 762L474 781L454 830Z"/>
+      <path fill="url(#silk)" d="M348 406Q44 554 229 809L135 775L214 924Q19 613 147 433Q213 341 355 350Z"/>
+      <path fill="#fad37a" d="M321 399Q73 435 134 684Q114 463 321 399Z"/>
+      <path fill="url(#shell)" d="M389 473Q209 382 185 194Q265 313 382 314L320 251Q446 261 457 366Z"/>
+      <path fill="#0e1c2c" d="M347 406Q267 360 237 291L371 365Z"/>
+      <path fill="#e63220" d="M356 371L389 428L269 322Z"/>
+    </g>
+    <g id="eye">
+      <path d="M486 478L348 412Q381 540 486 478Z" fill="#090d1c"/>
+      <path d="M410 460L428 446L437 481L420 494Z" fill="#ffd16c"/>
+      <path d="M391 516L423 535L412 627Z" fill="#dd4026"/>
+      <path d="M355 379L457 422L416 383Z" fill="#a16a32"/>
+    </g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#night)" d="M0 0H1024V1024H0Z"/>
+    <g fill="none" stroke="#fcbd5e">
+      <circle cx="512" cy="464" r="338" stroke-width="10"/>
+      <circle cx="512" cy="464" r="362" stroke-width="3"/>
+      <circle cx="512" cy="464" r="319" stroke-width="19" stroke-dasharray="4 47.4"/>
+    </g>
+    <use xlink:href="#mantle"/><use xlink:href="#mantle" transform="translate(1024) scale(-1 1)"/>
+    <path d="M512 176L567 264L690 312Q763 460 612 685L512 782L412 685Q261 460 334 312L457 264Z" fill="#0c1523" stroke="#ffbf54" stroke-width="8"/>
+    <path fill="url(#shell)" d="M512 225L562 300L666 336Q716 529 512 737Q308 529 358 336L462 300Z"/>
+    <path fill="#fff9e1" d="M512 225V737C391 597 372 450 358 336L462 300Z"/>
+    <use xlink:href="#eye"/><use xlink:href="#eye" transform="translate(1024) scale(-1 1)"/>
+    <path fill="#e23423" d="M512 273L543 362L512 427L481 362ZM476 612L512 598L548 612L512 633Z"/>
+    <path fill="#0c1523" d="M512 444L531 560L512 550L493 560Z"/>
+    <path fill="#f5c06c" d="M512 84L536 132L512 179L488 132ZM512 805L550 856L512 932L474 856Z"/>
+    <path fill="#e33720" d="M512 839L527 859L512 891L497 859Z"/>
+  </g>
+</svg>

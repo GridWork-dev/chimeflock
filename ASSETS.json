@@ -1,0 +1,42 @@
+[
+  {
+    "path": "game/app/mac/mark.svg",
+    "sha256": "3e48b4145a1e9968070357a217313ac50db47f8f833e9c14ad45c1979c3eac48",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Codex review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "media/bell-ox.jpg",
+    "sha256": "6e46910811b9d5c76e14e54cc18cd5a5ea0de3812cd285e4c68a4af7a49d800d",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Codex review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "media/bell-ox.mp4",
+    "sha256": "c54552fd05cca8799ece6b37854250440dc3251652bafbec2018549d45c512ce",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Codex review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "media/lantern-street.jpg",
+    "sha256": "e6132b3bae3dfe5658c353449c790741bb88e3c87f0b6b9da2a6d0d7b62ee49b",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Codex review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "media/title.jpg",
+    "sha256": "2c3381b1f681ae51d9024d01c430ae0e6925f1f25888618704fa78c339851905",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Codex review agent",
+    "reviewedOn": "2026-12-28"
+  }
+]

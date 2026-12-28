@@ -1,0 +1,17 @@
+[package]
+name = "cf-gameplay"
+description = "Game rules with no window, clock, graphics or sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+dev-viewer = []
+
+[dependencies]
+glam.workspace = true

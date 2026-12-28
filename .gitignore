@@ -1,0 +1,22 @@
+# Local keys
+.env
+.env.*
+*.key
+*.pem
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Built, installed and captured
+/target/
+node_modules/
+*.tsbuildinfo
+*.log
+*.wav
+*.f32
+*.mp4
+!/media/*.mp4
+*.mov

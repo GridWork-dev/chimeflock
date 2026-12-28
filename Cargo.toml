@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["game/app", "game/gameplay", "engine/runtime"]
+default-members = ["game/app"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[workspace.dependencies]
+glam = "=0.33.12"
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "metal", "wgsl"] }
+bytemuck = { version = "=1.25.2", features = ["derive"] }
+ttf-parser = "=0.25.1"
+ab_glyph_rasterizer = "=0.1.10"

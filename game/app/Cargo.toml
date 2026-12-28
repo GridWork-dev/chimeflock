@@ -1,0 +1,43 @@
+[package]
+name = "chimeflock"
+description = "The Mac game: window, camera, scene, print and sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["dev-viewer"]
+dev-viewer = ["cf-gameplay/dev-viewer"]
+# Watch content/tuning in an optimized build. Debug builds always watch.
+live-tuning = []
+
+[dependencies]
+cf-gameplay = { path = "../gameplay" }
+
+# The build script checks the tracked layout with the rules' own court check,
+# so a bad layout fails the build.
+[build-dependencies]
+cf-gameplay = { path = "../gameplay" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+glam.workspace = true
+cf-runtime = { path = "../../engine/runtime" }
+wgpu.workspace = true
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06"] }
+bytemuck.workspace = true
+ttf-parser.workspace = true
+gilrs = "=0.11.2"
+
+# Engine inspection hooks for the client's own tests only.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+cf-runtime = { path = "../../engine/runtime", features = ["test-hooks"] }
+
+# Optional developer tool. The Mac application has no video encoder dependency.
+[[example]]
+name = "stream-frames"
+path = "../../tools/stream-frames.rs"

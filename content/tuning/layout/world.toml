@@ -1,0 +1,13 @@
+# The world box every district shares, and the north arch each district exits
+# through. The solver and the chase camera read these at build time, so a
+# development build refuses a live edit here: it needs a new build.
+# Units: m is metres, measured from the middle of the district at street level.
+
+[bounds]
+half_width = 24.0          # m, east-west half extent
+half_depth = 31.0          # m, north-south half extent
+ceiling = 17.0             # m, highest the mask can fly
+
+[arch]
+gate = [0.0, 1.8, -26.0]   # m, the walk-through point of every north arch
+open_clearance = 3.75      # m, highest feet under an arch with no lintel

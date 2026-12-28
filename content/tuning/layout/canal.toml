@@ -1,0 +1,115 @@
+# Silk Canal. In a development build the bridge rails' height, size and
+# the gap between their caps apply at the next restart (see docs/tuning.md).
+# The rest are refused: each needs a new build.
+# Units: m is metres. A [mirrored] box repeats at -x; [solid] boxes do not.
+
+[place]
+spawn = [0.0, 0.0, 22.0]           # m, arriving downstream
+upstream_spawn = [0.0, 0.0, -21.0] # m, arriving from the Opera, facing south
+bridge = [0.0, 1.8, 0.0]           # m, under the middle of the bridge
+paper = [-3.75, 1.82, 0.0]         # m, the hanging score under the west pier
+fish = [-7.1, 1.2, 13.6]           # m, the paper carp at the steps
+far_bank = [3.7, 0.56, 13.6]       # m
+crown = [3.8, 4.1, 0.0]            # m, top of the bridge
+edge = [10.7, 5.68, 0.0]           # m, the eave beyond the bridge
+sign = [15.95, 6.95, -5.85]        # m, the shop sign
+balcony = [20.9, 6.65]             # m, x and height of the balcony
+balcony_bay = -1.5                 # quay spans along z
+lower = [20.0, 4.0]                # m, x and height of the lower roof
+lower_bay = -2.5                   # quay spans along z
+loom = [-13.0, 1.85, -4.0]         # m, the weaver's loom
+ferry = [-4.0, 1.4, -16.0]         # m, where the ferry boards
+landing = [7.0, 1.4, 15.0]         # m
+dock = [11.0, 1.4, 19.0]           # m
+
+[quay]
+span = 6.73                        # m, one shop bay
+ends = [-24.3, 26.6]               # m, z of the two quay ends
+lights = [4.5, 7.91, 11.32, 14.73, 18.14, 21.55] # m, x of the quay lamps
+rail_end = 2.75                    # m, half the gap between the rail caps
+corner_lamp = [7.38, 4.1, 1.53]    # m, the bridge's corner lamps, mirrored
+
+[shops]                            # eight shops on each quay
+count = 8                          # shops
+x = 22.71                          # m, shop centre line
+eave = 5.41                        # m, average eave height
+eave_swing = 1.62                  # m, eave height variation
+eave_phase = 7.77                  # rad per shop, variation pattern
+
+[lantern]                          # the timed run, in order
+gates = [                          # m
+  [0.0, 2.2, 10.0],
+  [0.0, 2.2, -5.0],
+  [10.3, 7.3, -16.65],
+  [13.5, 11.0, 4.0],
+  [4.0, 10.0, 17.0],
+  [-10.0, 6.0, 12.2],
+  [-13.0, 7.0, -2.0],
+  [-3.8, 3.0, -16.0],
+]
+finish = [0.0, 1.16, -21.0]        # m
+
+[solid.arch_deck]
+center = [0.0, 8.35, -26.0]        # m
+size = [12.8, 1.5, 2.2]            # m
+[solid.bridge_deck]
+center = [0.0, 3.7, 0.0]           # m
+size = [15.8, 0.8, 3.8]            # m
+
+[mirrored.arch_pier]
+center = [5.4, 3.8, -26.0]         # m
+size = [2.2, 7.6, 2.2]             # m
+[mirrored.bridge_pier]
+center = [6.0, 1.65, 0.0]          # m
+size = [1.8, 3.3, 3.4]             # m
+[mirrored.gate_tower]
+center = [9.36, 4.32, -26.0]       # m
+size = [5.68, 8.64, 2.05]          # m
+
+[bridge_rail]                      # four rail runs from the caps outward
+reach = 7.915                      # m, x of the outer end
+y = 4.57                           # m
+z = 1.91                           # m either side of the centre line
+size = [0.94, 0.18]                # m, height and thickness
+
+[corner_post]                      # under each corner lamp
+rise = 1.64                        # m, centre above the lamp base
+size = [1.08, 3.28, 1.08]          # m
+
+[quay_post]                        # lamp posts at each quay end
+y = 0.8                            # m
+size = [0.22, 1.6, 0.22]           # m
+
+[shop_eave]                        # the projecting eave of each shop
+x = 20.15                          # m
+rise = 0.02                        # m above the eave height
+size = [0.9, 0.3]                  # m, width and thickness
+
+[shop_roof]                        # three stepped tile rows per shop
+rows = 3                           # rows
+x = 21.18                          # m, first row
+step_x = 1.16                      # m per row, outward
+width = 1.16                       # m
+rise = 0.44                        # m above the eave for the first row
+step_rise = 0.27                   # m per row
+
+[boats]                            # moored boats, mirrored
+centers = [                        # m
+  [11.8, 1.0, 8.3],
+  [15.7, 1.0, -12.7],
+  [13.4, 1.0, 20.6],
+]
+stagger = 1.4                      # m along z, east boats south, west north
+size = [1.92, 2.0, 5.4]            # m
+
+# District fill, then lanterns in order. The first two rows repeat along
+# the sides and ends. The last row mirrors around the pier centre line.
+# Radius multiplies the original pool size. Colours are linear RGB.
+[lighting]
+horizon = [-0.046, 0.015, 0.094]  # RGB offset
+wash = [-0.11, 0.07, 0.23, 0.0]  # RGB offset and district accent
+count = 3  # active rows
+positions = [ [22.7, 2.25, 0.0], [0.0, 2.25, 29.45], [7.1, 2.25, -2.0] ]  # m, x y z
+colours = [ [3.05, 1.04, 0.29], [3.05, 1.04, 0.29], [3.05, 1.04, 0.29] ]  # linear RGB
+radius = [1.0, 1.0, 1.0]  # multiplier
+spacing = [7.5, 7.5, 1.8]  # m, repeat or half gap

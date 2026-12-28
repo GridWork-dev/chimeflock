@@ -1,0 +1,101 @@
+# The Drowned Opera. In a development build the boxes whose drawing follows
+# them apply at the next restart (see docs/tuning.md). The rest are refused.
+# Units: m is metres. A [mirrored] box repeats at -x; [solid] boxes do not.
+
+[place]
+spawn = [0.0, 0.0, 21.0]     # m
+exit = [0.0, 1.4, 25.0]      # m, the doors back to the canal
+east = [9.0, 5.8, -13.0]     # m, the east box
+west = [-9.0, 2.5, -13.0]    # m, the west box
+lip = 1.95                   # m, reach of a box's lip
+sisters = [0.0, 1.6, -5.4]   # m, the two singers
+wing = [11.0, 2.0, 15.0]     # m, where a group is sent to the vanes
+vanes = [                    # m, the three paper vanes
+  [10.15, 2.0, 13.0],
+  [10.35, 2.88, 11.0],
+  [13.3, 2.0, 7.7],
+]
+stand = [-16.6, 5.93, 5.7]   # m, the music stand
+shoal = [-11.0, 1.5, 14.0]   # m, the flooded stalls
+
+[race]                       # the encore flight race and the keeper's thread
+start = [0.0, 1.16, 15.0]    # m
+gates = [                    # m, in order
+  [2.0, 8.0, 7.0],
+  [-4.0, 14.0, -1.0],
+  [-12.0, 9.0, -8.0],
+]
+finish = [-17.45, 5.0, -8.0] # m
+cradle = [8.0, 7.0, 7.0]     # m
+eye = [8.0, 7.0, -3.0]       # m
+turn = [0.0, 7.0, -1.0]      # m
+seam = [4.0, 6.35, -2.0]     # m
+
+[solid.back_wall]
+center = [0.0, 11.0, -27.0]  # m
+size = [48.0, 22.0, 4.0]     # m
+[solid.front_wall]
+center = [0.0, 11.0, 30.0]   # m
+size = [48.0, 22.0, 2.0]     # m
+[solid.balcony]
+center = [0.0, 11.65, 22.0]  # m
+size = [33.0, 0.7, 8.0]      # m
+[solid.flies]
+center = [0.0, 18.9, -17.0]  # m
+size = [31.0, 2.0, 1.6]      # m
+[solid.door_step]
+center = [0.0, 0.35, 27.7]   # m
+size = [3.1, 0.7, 2.6]       # m
+
+[mirrored.side_wall]
+center = [22.0, 11.0, 2.0]   # m
+size = [4.0, 22.0, 54.0]     # m
+[mirrored.low_gallery]
+center = [18.0, 4.69, 1.0]   # m
+size = [4.0, 0.62, 48.0]     # m
+[mirrored.high_gallery]
+center = [18.25, 11.65, 4.0] # m
+size = [3.5, 0.7, 44.0]      # m
+[mirrored.proscenium]
+center = [14.5, 9.0, -17.0]  # m
+size = [2.0, 18.0, 1.6]      # m
+
+[columns]                    # gallery columns, mirrored
+x = 18.6                     # m
+y = 10.0                     # m
+z = [-12.0, -4.0, 4.0, 12.0, 20.0] # m
+size = [0.72, 20.0, 0.72]    # m
+
+[sister_seat]                # beside each singer, mirrored, level with them
+x = 1.86                     # m
+y = 0.26                     # m
+size = [1.66, 0.52, 0.78]    # m
+
+[solid.prompter_case]
+center = [12.5, 1.65, 5.3]   # m
+size = [3.8, 3.3, 0.28]      # m
+[solid.case_lid]
+center = [11.0, 4.6, 9.3]    # m
+size = [7.0, 0.2, 8.4]       # m
+
+[case_posts]                 # corners of the prompter's glass case
+x = [7.71, 14.29]            # m
+z = [5.47, 13.13]            # m
+y = 2.25                     # m
+size = [0.21, 4.5, 0.21]     # m
+
+[stand_rail]                 # under the music stand
+offset = [0.09, 0.18, 0.0]   # m below and behind the stand
+size = [0.13, 1.5, 1.62]     # m
+
+# District fill, then lanterns in order. The first two rows repeat along
+# the sides and ends. The last row mirrors around the pier centre line.
+# Radius multiplies the original pool size. Colours are linear RGB.
+[lighting]
+horizon = [0.128, -0.074, 0.096]  # RGB offset
+wash = [0.33, -0.14, 0.34, 1.0]  # RGB offset and district accent
+count = 3  # active rows
+positions = [ [22.7, 2.25, 0.0], [0.0, 2.25, 29.45], [7.1, 2.25, -2.0] ]  # m, x y z
+colours = [ [3.05, 1.04, 0.29], [3.05, 1.04, 0.29], [3.05, 1.04, 0.29] ]  # linear RGB
+radius = [1.0, 1.0, 1.0]  # multiplier
+spacing = [7.5, 7.5, 1.8]  # m, repeat or half gap

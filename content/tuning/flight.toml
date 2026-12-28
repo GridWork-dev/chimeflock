@@ -1,0 +1,95 @@
+# Rules feel for the Saint, the colony, the Bell Ox, bell practice and lantern
+# runs. A run copies these values when it starts and keeps them to the end.
+# A development build applies an edit at the next restart of a run or
+# exercise, never in the middle of one. A release build embeds this file.
+# Units: m is metres, s is seconds, rad is radians, ticks are 1/120 s steps
+# and 1/s is the rate of an exponential ease (higher follows faster).
+# Saved best times are ticks. After retuning, old bests are not comparable.
+
+[motion]
+run = 8.9                 # m/s, grounded running speed
+fly = 19.5                # m/s, level flight speed
+climb = 13.8              # m/s, full climb
+dive = 19.5               # m/s, full dive
+dive_gain = 3.8           # m/s of extra horizontal speed in a full dive
+open_time = 0.115         # s, shortest slip before a recall is accepted
+ground_grace = 0.095      # s after leaving the ground that a jump still works
+jump_buffer = 0.13        # s an early jump press is kept
+launch_buffer = 0.17      # s an early launch press is kept
+jump_speed = 9.4          # m/s, upward speed of a jump
+air_turn = 17.6           # 1/s, steering response in flight
+air_reverse = 7.4         # 1/s added when steering against the motion
+air_neutral = 11.3        # 1/s, response with the stick released
+launch_rate = 29.0        # 1/s, response during the launch kick
+launch_boost = 0.8        # fraction of fly speed the launch kick builds to
+run_rate = 24.0           # 1/s, grounded acceleration
+return_glide = 13.0       # m/s, glide speed while the colony returns
+yaw_air = 17.0            # 1/s, heading follows velocity in flight
+yaw_ground = 23.0         # 1/s, heading follows velocity on the ground
+pitch_rate = 14.0         # 1/s, body pitch follow
+pitch_min = -1.05         # rad, steepest dive pitch
+pitch_max = 0.91          # rad, steepest climb pitch
+bank_gain = 0.83          # rad of bank per rad of heading change
+bank_limit = 0.96         # rad, largest bank
+bank_ground = 0.24        # fraction of the bank kept on the ground
+bank_rate = 14.0          # 1/s, bank follow
+gravity = 29.0            # m/s², fall after a jump or a light landing
+return_gravity = 39.0     # m/s², fall while the colony returns
+fall_limit = 22.0         # m/s, fastest ordinary fall
+dive_fall = 25.0          # m/s, fall after an early landing press
+dive_rate = 34.0          # 1/s, how fast an early landing reaches dive_fall
+return_delays = [0, 10, 22] # ticks before each group hears a recall
+
+[launch]
+thrust = 2.5              # m/s, peak boost of a quick launch press
+windup_thrust = 6.0       # m/s added to the peak at full wind-up
+beat_thrust = 8.5         # m/s, peak boost of a wingbeat
+
+[colony]
+bat_wait = 0.26785714     # s, half a beat at 112 bpm, after each slot hears
+bat_speed = 48.0         # m/s before the shared return carry
+return_speed = [23.0, 21.0, 23.0] # m/s, starling, beetle, spider flying home
+late_start = [0, 3, 0]    # ticks of extra recall delay, starling, beetle, spider
+return_carry = 0.6        # fraction of the mask's speed added to a return
+group_speed = 29.0        # m/s, fastest sent, pinned or catching-up group
+formation_rate = [18.0, 13.0, 10.0] # 1/s, starling slots one to three
+beetle_formation_rate = 8.25 # 1/s, beetles in any slot
+silk_hold = 0.4           # s a spider group stays pinned at a turn
+silk_bank = 0.24          # rad of bank that pins at once
+silk_sustain = 0.125      # rad of bank that pins when held
+silk_commit = 12          # ticks a sustained bank needs before it pins
+
+[ox]
+tell = [5.0, 3.7]         # s, first lessons and the final exchange
+charge = 2.5              # s
+pivot = 1.8               # s
+sweep = 4.5               # s
+rematch_tell = [3.4, 2.6] # s, invitation rematch
+rematch_charge = 2.1      # s
+rematch_pivot = 1.6       # s
+rematch_sweep = 3.5       # s
+recover = 2.75            # s
+bow = 3.25                # s
+meet = 1.1                # s into the bow when the Saint and Ox meet
+warn = 0.56               # s between fixing a lane and the earliest rush
+first_rush = 0.9          # s, earliest rush on a direct approach
+send_time = 0.4           # s a sent group needs to draw the tell
+rescue = 1.15             # s to rescue a grazed bell with a close strike
+# The double turn.
+double_tell = 3.45        # s, false turn and second line before the rush
+double_plant = 1.6        # s into that tell when the hoof plants
+double_recover = 1.05     # s after a missed rush
+hoof_launch = 0.43        # s after meeting the hoof that a launch counts
+hoof_launch_silk = 0.62   # s, the same with silk spiders in the colony
+hoof_carry = 0.85         # s after meeting the hoof to reach the shoulder
+starling_room = 0.23      # m added to a clean bell for starlings
+beetle_reach = 0.52       # m added to the hoof reach with beetles
+
+[drill]
+windup = 5.0              # s
+pulse = 1.35              # s the wave travels
+recover = 1.6             # s
+wave_speed = 14.0         # m/s, wave radius growth
+
+[lantern]
+flash = 54                # ticks a lantern gate flashes after a pass

@@ -1,0 +1,75 @@
+# Festival Square. In a development build these apply at the next restart,
+# collision and scenery together: every deck, pier and tower number and every
+# steps number. Places, rings, the terrace and the Ox's body are refused live
+# and need a new build. The light pools have their own positions
+# under [lighting]. When moving a pier, move the last lantern row to match
+# and restart to see both.
+# Units: m is metres. A [mirrored] box repeats at -x; [solid] boxes do not.
+
+[place]
+spawn = [0.0, 0.0, 21.5]          # m, free flight and practice start
+journey_spawn = [3.8, 0.0, 22.0]  # m, where the journey enters the square
+ox = [11.2, 0.0, -15.8]           # m, the Bell Ox's post
+kite = [-3.8, 3.45, -4.8]         # m, the caught kite
+replay = [4.0, 1.1, 11.0]         # m, where the Ox invites a rematch
+double = [-5.5, 1.1, 11.0]        # m, where the Ox invites the double turn
+bow_mark = [0.0, 0.0, 6.08]       # m, where the final bow settles
+
+# Free-flight rings, in the order they are scored.
+[ring.approach]
+center = [0.0, 3.48, 12.0]   # m
+normal = [0.0, 0.0, 1.0]     # direction the ring faces
+[ring.over_deck]
+center = [0.0, 9.75, -2.0]   # m
+normal = [0.0, 0.0, 1.0]     # direction
+[ring.by_ox]
+center = [0.0, 3.1, -15.8]   # m
+normal = [0.0, 0.0, 1.0]     # direction
+[ring.north_west]
+center = [-10.0, 5.4, -22.0] # m
+normal = [1.0, 0.0, 0.0]     # direction
+[ring.high_west]
+center = [-13.0, 10.0, -4.5] # m
+normal = [0.0, 0.0, 1.0]     # direction
+[ring.west_terrace]
+center = [-9.8, 3.55, 12.0]  # m
+normal = [0.6, 0.0, 0.8]     # direction
+
+[deck]                       # the span across the square
+top = 4.95                   # m, walking surface
+z = -2.0                     # m, centre line
+size = [18.5, 0.64, 3.7]     # m
+
+[mirrored.pier]
+center = [7.1, 2.155, -2.0]  # m
+size = [1.65, 4.31, 2.35]    # m
+[mirrored.tower]
+center = [18.8, 3.65, -7.6]  # m
+size = [2.55, 7.3, 2.55]     # m
+[mirrored.terrace]
+center = [20.5, 0.84, 12.0]  # m
+size = [7.0, 1.68, 14.0]     # m
+
+[steps]                      # stairs up to each terrace, mirrored
+count = 6                    # steps
+first_x = 13.7               # m, centre of the lowest step
+run = 0.6                    # m, tread width and spacing
+rise = 0.24                  # m per step
+z = 12.0                     # m
+depth = 10.0                 # m
+
+[ox_body]
+lift = 2.03                  # m, body centre above the post
+size = [5.35, 4.06, 6.45]    # m
+
+# District fill, then lanterns in order. The first two rows repeat along
+# the sides and ends. The last row mirrors around the pier centre line.
+# Radius multiplies the original pool size. Colours are linear RGB.
+[lighting]
+horizon = [0.0, 0.0, 0.0]  # RGB offset
+wash = [0.0, 0.0, 0.0, 0.0]  # RGB offset and district accent
+count = 3  # active rows
+positions = [ [22.7, 2.25, 0.0], [0.0, 2.25, 29.45], [7.1, 2.25, -2.0] ]  # m, x y z
+colours = [ [3.05, 1.04, 0.29], [3.05, 1.04, 0.29], [3.05, 1.04, 0.29] ]  # linear RGB
+radius = [1.0, 1.0, 1.0]  # multiplier
+spacing = [7.5, 7.5, 1.8]  # m, repeat or half gap
