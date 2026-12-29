@@ -393,28 +393,34 @@ mod tests {
     #[test]
     fn reversing_a_bank_resets_the_commit_counter_for_the_other_side() {
         let mut g = launch();
-        // Valid high turn/bank rates can leap across the 0.085 level band in one tick.
-        g.feel.motion.bank_rate = 100.;
-        g.feel.motion.air_turn = 100.;
-        // Commit a left turn (positive bank) and wait for its pin to expire.
-        let mut yaw = 0_f32;
-        for _ in 0..80 {
-            yaw += 0.05;
-            g.step(Input { yaw, ..bank(-1.) });
+        let bank = g.feel.colony.silk_bank.max(g.feel.colony.silk_sustain) + 0.1;
+        g.pose.velocity = Vec3::NEG_Z * 10.;
+        g.previous.bank = 0.;
+        g.pose.bank = bank;
+        let mut first = Events::default();
+        g.flock(&mut first);
+        assert!(first.anchored && g.silk_anchor(SCOUT).is_some());
+        // Hold the same bank until the first pin expires.
+        g.previous.bank = bank;
+        let mut expired = false;
+        for _ in 0..1200 {
+            g.flock(&mut Events::default());
+            if g.silk_anchor(SCOUT).is_none() {
+                expired = true;
+                break;
+            }
         }
-        assert_eq!(g.silk_anchor(SCOUT), None);
-        assert!(g.pose.bank > 0.125);
-        // Snap into a hard right turn so bank jumps straight from > 0.085 to < -0.085.
+        assert!(expired);
+        // Flip the bank sign directly; a hard bank on the other side must pin again.
+        g.pose.bank = -bank;
         let mut reanchored = false;
-        for _ in 0..40 {
-            let yaw = g.pose.yaw;
-            let cue = g.step(Input { yaw, ..bank(1.) }).anchored;
-            assert!(
-                g.pose.bank.abs() >= 0.085,
-                "entered level band at bank={}",
-                g.pose.bank
-            );
-            reanchored |= cue && g.silk_anchor(SCOUT).is_some();
+        for _ in 0..240 {
+            let mut e = Events::default();
+            g.flock(&mut e);
+            if e.anchored && g.silk_anchor(SCOUT).is_some() {
+                reanchored = true;
+                break;
+            }
         }
         assert!(reanchored);
     }
