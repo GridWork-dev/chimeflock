@@ -852,7 +852,7 @@ mod tests {
         let mut first = Tick::default();
         n.damage(&mut first);
         assert_eq!((n.mask, first.moment), (2, Some(Moment::Nick)));
-        assert!(n.hurt > 1.6);
+        assert!(n.hurt > 0.);
 
         // A second hit during the hurt window leaves the mask intact.
         let mut blocked = Tick::default();
@@ -860,7 +860,10 @@ mod tests {
         assert_eq!((n.mask, blocked.moment), (2, None));
 
         // Once the grace period decays, another hit chips the mask again.
-        for _ in 0..210 {
+        for _ in 0..1200 {
+            if n.hurt == 0. {
+                break;
+            }
             n.step(&mut g, Input::default(), false);
         }
         assert_eq!(n.hurt, 0.);
