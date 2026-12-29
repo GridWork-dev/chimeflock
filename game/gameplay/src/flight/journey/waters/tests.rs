@@ -328,3 +328,37 @@ fn a_long_landing_still_catches_the_lower_awning() {
     assert!(g.rounding_shoulder());
     assert!(g.pose.velocity.dot((CROWN - g.pose.feet).normalize()) > 8.);
 }
+
+#[test]
+fn flying_under_the_hem_without_answering_a_tap_cannot_free_the_knot() {
+    let start = LOOM.with_y(0.) + vec3(-1.56, 0., -5.2);
+    let (mut n, mut g) = visit(start);
+    let mut crossed_open = false;
+    let mut spills = 0;
+    for t in 1..=260 {
+        let launch = t == 126;
+        let held = (126..170).contains(&t);
+        let input = Input {
+            launch,
+            held,
+            movement: if held {
+                to(g.pose.feet, LOOM + vec3(-1.56, 0., 3.5))
+            } else {
+                Vec2::ZERO
+            },
+            ..Input::default()
+        };
+        let tick = n.step(&mut g, input, false);
+        let d = g.pose.center() - LOOM;
+        crossed_open |= n.waters.weaver.exposed()
+            && d.z.abs() < 1.56
+            && d.x * n.waters.weaver.side() < -0.12
+            && g.slipping();
+        spills += usize::from(tick.outing == Some(OutingCue::Spill));
+        assert!(!n.waters.weaver.through());
+        assert_ne!(tick.outing, Some(OutingCue::Weaver));
+    }
+    assert!(crossed_open);
+    assert!(spills >= 1);
+    assert!(!n.progress.outing.weaver);
+}
