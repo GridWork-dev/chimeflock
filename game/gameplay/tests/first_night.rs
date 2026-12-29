@@ -440,3 +440,42 @@ fn a_held_slip_can_leave_the_bow_but_a_release_or_landing_cancels_it() {
         assert_eq!(saint.slipping(), resume);
     }
 }
+
+#[test]
+fn returning_to_the_aviary_restores_a_chipped_mask_while_other_arches_keep_it() {
+    let canal = Progress {
+        place: Place::Canal,
+        fitted: true,
+        through: true,
+        wins: 1,
+        lesson: Lesson::Final,
+        trusted: true,
+        ..Progress::default()
+    };
+    for (dest, goal, expected_mask) in [
+        (Place::Garden, vec3(0., 0., 27.), 2),
+        (Place::Aviary, GATE - Vec3::Z * 2., 3),
+    ] {
+        let mut night = Night::resume(canal);
+        night.walk(vec3(6., 0., 19.));
+        // Take one nick on the stone pier.
+        let mut nicked = false;
+        for _ in 0..120 * 2 {
+            let input = Input {
+                launch: !night.saint.slipping(),
+                held: true,
+                ..night.toward(vec3(6., 0., -4.))
+            };
+            if night.step(input, false).moment == Some(Moment::Nick) {
+                nicked = true;
+                break;
+            }
+        }
+        assert!(nicked && night.world.mask == 2);
+        // Move clear of the pier, then exit through the chosen arch.
+        night.walk(vec3(0., 0., 10.));
+        night.walk(goal);
+        assert_eq!(night.world.progress.place, dest);
+        assert_eq!(night.world.mask, expected_mask);
+    }
+}

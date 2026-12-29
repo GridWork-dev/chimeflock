@@ -829,8 +829,72 @@ fn approach_bow(offset: Vec3) -> Input {
 }
 
 #[cfg(test)]
-#[test]
-fn the_gold_and_jade_invitations_never_share_ground() {
-    let gap = map::DOUBLE_MARK.distance(map::REPLAY);
-    assert!(gap >= DOUBLE_REACH + REPLAY_REACH, "{gap}");
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_gold_and_jade_invitations_never_share_ground() {
+        let gap = map::DOUBLE_MARK.distance(map::REPLAY);
+        assert!(gap >= DOUBLE_REACH + REPLAY_REACH, "{gap}");
+    }
+
+    #[test]
+    fn damage_invulnerability_blocks_a_second_hit_until_hurt_expires() {
+        let (mut n, mut g) = Journey::resume(Progress {
+            place: Place::Canal,
+            fitted: true,
+            through: true,
+            wins: 1,
+            lesson: Lesson::Final,
+            trusted: true,
+            ..Progress::default()
+        });
+        let mut first = Tick::default();
+        n.damage(&mut first);
+        assert_eq!((n.mask, first.moment), (2, Some(Moment::Nick)));
+        assert!(n.hurt > 1.6);
+
+        // A second hit during the hurt window leaves the mask intact.
+        let mut blocked = Tick::default();
+        n.damage(&mut blocked);
+        assert_eq!((n.mask, blocked.moment), (2, None));
+
+        // Once the grace period decays, another hit chips the mask again.
+        for _ in 0..210 {
+            n.step(&mut g, Input::default(), false);
+        }
+        assert_eq!(n.hurt, 0.);
+        let mut second = Tick::default();
+        n.damage(&mut second);
+        assert_eq!((n.mask, second.moment), (1, Some(Moment::Nick)));
+    }
+
+    #[test]
+    fn progress_valid_rejects_upstream_outside_the_canal() {
+        let canal = Progress {
+            place: Place::Canal,
+            fitted: true,
+            through: true,
+            wins: 1,
+            lesson: Lesson::Final,
+            trusted: true,
+            finished: true,
+            upstream: true,
+            outing: Outing {
+                chapter: Chapter::Landing,
+                ..Outing::default()
+            },
+            ..Progress::default()
+        };
+        assert!(canal.valid());
+        for place in [
+            Place::Aviary,
+            Place::Street,
+            Place::Square,
+            Place::Garden,
+            Place::Opera,
+        ] {
+            assert!(!Progress { place, ..canal }.valid(), "{place:?}");
+        }
+    }
 }
