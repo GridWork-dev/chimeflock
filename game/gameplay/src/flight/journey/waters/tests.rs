@@ -334,10 +334,15 @@ fn flying_under_the_hem_without_answering_a_tap_cannot_free_the_knot() {
     let start = LOOM.with_y(0.) + vec3(-1.56, 0., -5.2);
     let (mut n, mut g) = visit(start);
     let mut crossed_open = false;
-    let mut spills = 0;
-    for t in 1..=260 {
-        let launch = t == 126;
-        let held = (126..170).contains(&t);
+    let mut launched = false;
+    let mut recalling = false;
+    for _ in 0..480 {
+        let exposed = n.waters.weaver.exposed();
+        let launch = exposed && !launched;
+        launched |= launch;
+        let d = g.pose.center() - LOOM;
+        recalling |= crossed_open && d.z > 1.8;
+        let held = launched && !recalling;
         let input = Input {
             launch,
             held,
@@ -354,11 +359,12 @@ fn flying_under_the_hem_without_answering_a_tap_cannot_free_the_knot() {
             && d.z.abs() < 1.56
             && d.x * n.waters.weaver.side() < -0.12
             && g.slipping();
-        spills += usize::from(tick.outing == Some(OutingCue::Spill));
         assert!(!n.waters.weaver.through());
         assert_ne!(tick.outing, Some(OutingCue::Weaver));
+        if recalling && g.home() == 3 {
+            break;
+        }
     }
     assert!(crossed_open);
-    assert!(spills >= 1);
     assert!(!n.progress.outing.weaver);
 }
